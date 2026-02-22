@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AURORA - SCOS 2000 connection active - MASTER IMSTK_POWER_DD</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__left">
+      <div class="brand">AURORA</div>
+      <div class="divider"></div>
+      <div class="title">SCOS 2000 connection active — <span class="mono">MASTER IMSTK_POWER_DD</span></div>
+    </div>
+    <div class="topbar__right">
+      <span class="pill ok">CONNECTED</span>
+      <span class="pill ok">TM FLOW</span>
+      <span class="pill ok">GREEN</span>
+      <button class="btn ghost">RESET</button>
+      <button class="btn danger">STOP ALL</button>
+      <button class="btn">EXIT</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel__hd">Global</div>
+        <div class="kv">
+          <div class="kv__k">MSTK</div><div class="kv__v mono">Mstk_0</div>
+          <div class="kv__k">Link TC</div><div class="kv__v ok">ENA</div>
+          <div class="kv__k">Link TM</div><div class="kv__v ok">ENA</div>
+          <div class="kv__k">Interlock</div><div class="kv__v warn">ARMED</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__hd">Local Control — Antenna</div>
+        <div class="btnrow">
+          <button class="btn small">UP</button>
+          <button class="btn small">DOWN</button>
+          <button class="btn small ghost">GO‑TO</button>
+        </div>
+        <div class="kv">
+          <div class="kv__k">Mode</div><div class="kv__v mono">LOCAL</div>
+          <div class="kv__k">Azimuth</div><div class="kv__v mono">231.4°</div>
+          <div class="kv__k">Elevation</div><div class="kv__v mono">44.2°</div>
+          <div class="kv__k">Interlock</div><div class="kv__v ok">OK</div>
+        </div>
+        <div class="hint">Interlock prevents unsafe slew during RF hot operations.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__hd">Procedures</div>
+        <div class="list">
+          <button class="list__item active">Procedure_1 — Link Setup</button>
+          <button class="list__item">Procedure_2 — Pass Execution</button>
+          <button class="list__item">Procedure_3 — Safe Mode</button>
+          <button class="list__item">Procedure_4 — Battery Conditioning</button>
+        </div>
+      </section>
+
+      <section class="panel panel--img">
+        <div class="panel__hd">Reference (SCOS look & feel)</div>
+        
+      </section>
+    </aside>
+
+    <section class="content">
+      <section class="panel hero"><div style="padding:20px;text-align:center;">
+        <div class="panel__hd">MASTER View (Mock HMI)</div>
+        <img src="assets/aurora_scos_full.png" alt="AURORA SCOS 2000 mockup full view"/>
+      </div></section>
+
+      <section class="grid2">
+        <section class="panel">
+          <div class="panel__hd">Telemetry (TM) — Link & Power</div>
+          <div class="tablewrap">
+            <table class="tbl mono">
+              <thead>
+                <tr>
+                  <th>Mnemonic</th><th>Value</th><th>Unit</th><th>Quality</th><th>Updated</th>
+                </tr>
+              </thead>
+              <tbody id="tmRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__hd">Power Optimization Status</div>
+          <div class="metric">
+            <div class="metric__k">Energy Savings</div>
+            <div class="metric__v ok">+322%</div>
+            <div class="bar"><span style="width:82%"></span></div>
+          </div>
+          <div class="metric">
+            <div class="metric__k">Current Power Efficiency</div>
+            <div class="metric__v warn">89%</div>
+            <div class="bar warn"><span style="width:89%"></span></div>
+          </div>
+          <div class="metric">
+            <div class="metric__k">Estimated Battery Level (T+1h)</div>
+            <div class="metric__v ok">76%</div>
+            <div class="bar ok"><span style="width:76%"></span></div>
+          </div>
+          <div class="panel__subhd">Recommendations</div>
+          <ul class="checks">
+            <li><span class="dot ok"></span> Snapshot GNSS Mode <span class="ok mono">ENABLED</span></li>
+            <li><span class="dot ok"></span> Duty Cycling Payload <span class="ok mono">ACTIVE</span></li>
+            <li><span class="dot ok"></span> Tx Power Reduced <span class="ok mono">AUTO</span></li>
+          </ul>
+          <div class="imgrow">
+            
+          </div>
+        </section>
+      </section>
+
+      <section class="grid3">
+        <section class="panel">
+          <div class="panel__hd">Satellite Power Consumption (Historical)</div>
+          <canvas id="pwrChart" width="900" height="260"></canvas>
+          <div class="mini">Grafana‑style canvas chart (fake data)</div>
+          <div class="imgrow">
+            
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__hd">Battery Charge Levels</div>
+          <canvas id="batChart" width="900" height="260"></canvas>
+          <div class="mini">Temperature & voltage bands (fake data)</div>
+          <div class="imgrow">
+            
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__hd">Worst‑Case Battery Forecast</div>
+          <canvas id="fcChart" width="900" height="260"></canvas>
+          <div class="mini">24h forecast with uncertainty envelope (fake data)</div>
+          <div class="imgrow">
+            
+          </div>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="panel__hd">Procedure Queue (PIDs) — Release & Execution</div>
+        <div class="tablewrap">
+          <table class="tbl mono">
+            <thead>
+              <tr>
+                <th>PID</th><th>Name</th><th>Release Time</th><th>Exec Time</th><th>Station</th><th>Go‑To</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="pidRows"></tbody>
+          </table>
+        </div>
+        <div class="footerActions">
+          <button class="btn danger">STOP</button>
+          <button class="btn ghost">DISARM</button>
+          <button class="btn">SUPP‑REQ</button>
+          <button class="btn">EXIT</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
